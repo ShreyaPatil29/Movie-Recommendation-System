@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Recommendation</title>
+
+    <style>
+        body {
+            background-color: #111;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        h1 {
+            color: #e50914;
+        }
+
+        input, select {
+            padding: 10px;
+            margin: 10px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #e50914;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .movies {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .card {
+            background-color: #222;
+            margin: 10px;
+            padding: 15px;
+            width: 200px;
+            border-radius: 10px;
+        }
+
+        .card {
+             background: linear-gradient(45deg, #e50914, #000);
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎬 Movie Recommendation</h1>
+
+    <input type="text" id="movie" placeholder="Enter movie name">
+
+    <br>
+
+    <button onclick="getRecommendations()">Recommend</button>
+
+    <div class="movies" id="result"></div>
+<script>
+function getRecommendations() {
+    let movie = document.getElementById("movie").value;
+
+    fetch(`http://127.0.0.1:5000/recommend?movie=${movie}`)
+        .then(res => res.json())
+        .then(data => {
+            let container = document.getElementById("result");
+            container.innerHTML = "";
+
+    data.forEach(m => {
+    let card = document.createElement("div");
+    card.className = "card";
+
+    // 🖼️ Image
+    let img = document.createElement("img");
+    img.src = `https://dummyimage.com/200x300/000/fff&text=${m}`;
+    img.style.width = "100%";
+    img.style.borderRadius = "10px";
+
+    // 🎬 Title
+    let title = document.createElement("p");
+    title.innerText = m;
+    title.style.fontSize = "18px";
+    title.style.fontWeight = "bold";
+
+    card.appendChild(img);
+    card.appendChild(title);
+
+    container.appendChild(card);
+        });
+        });
+}
+</script>
+
+</body>
+</html>
